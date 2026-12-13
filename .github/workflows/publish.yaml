@@ -1,9 +1,7 @@
 name: '🚀 Publish Plugin'
 
+# Docker releases ship the patched server. A standalone provider omits those patches.
 on:
-  release:
-    types:
-      - released
   workflow_dispatch:
     inputs:
       version:
@@ -19,8 +17,8 @@ jobs:
   call:
     uses: jellyfin/jellyfin-meta-plugins/.github/workflows/publish.yaml@master
     with:
-      version: ${{ github.event.release.tag_name || inputs.version }}
-      is-unstable: ${{ github.event.release.prerelease || inputs.is-unstable || false }}
+      version: ${{ inputs.version }}
+      is-unstable: ${{ inputs.is-unstable }}
       dotnet-version: "10.0.x"
       dotnet-target: "net10.0"
     secrets:
