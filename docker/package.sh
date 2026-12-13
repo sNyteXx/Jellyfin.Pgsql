@@ -28,4 +28,4 @@ tar --create --gzip --file "$archive" \
 
 mkdir -p -- "$(dirname -- "$output")"
 mv -- "$archive" "$output"
-printf 'Package created: %s\nBuild after extracting: docker build -f docker/Dockerfile -t jellyfin-pgsql:12.2 .\n' "$output"
+printf 'Package created: %s\nBuild after extracting: docker build -f docker/Dockerfile -t jellyfin-pgsql:12.4 .\n' "$output"

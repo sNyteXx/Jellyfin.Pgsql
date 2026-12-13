@@ -1,6 +1,6 @@
 # Build stage
 # Run from the repository root after initializing its pinned submodules:
-# docker build -t jellyfin-pgsql:12.2-test -f docker/Dockerfile .
+# docker build -t jellyfin-pgsql:12.4-test -f docker/Dockerfile .
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 
@@ -29,14 +29,14 @@ RUN dotnet restore jellyfin/Jellyfin.Server/Jellyfin.Server.csproj -r linux-x64 
 RUN dotnet publish Jellyfin.Plugin.Pgsql.sln -c Release --no-restore -o /app/publish
 RUN dotnet publish jellyfin/Jellyfin.Server/Jellyfin.Server.csproj -c Release --no-restore -o /app/jellyfin-server -r linux-x64 --self-contained true -p:AllowMissingPrunePackageData=true
 
-# Keep the official 12.2 web client and runtime, with the matching patched server
+# Keep the official 12.4 web client and runtime assets, with the matching patched server
 # and the custom PostgreSQL provider layered on top.
-FROM jellyfin/jellyfin:12.2
+FROM jellyfin/jellyfin:12.4
 
 ARG SOURCE_REVISION=unknown
 LABEL org.opencontainers.image.source="https://github.com/sNyteXx/Jellyfin.Pgsql" \
       org.opencontainers.image.revision="${SOURCE_REVISION}" \
-      org.opencontainers.image.version="12.2"
+      org.opencontainers.image.version="12.4"
 
 # Install PostgreSQL 18 client tools for backup/restore functionality
 RUN apt-get update && \
@@ -48,7 +48,7 @@ RUN apt-get update && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/*
 
-# Replace the server with the pinned v12.2 submodule plus our compatibility fixes.
+# Replace the server with the pinned v12.4 submodule plus our compatibility fixes.
 COPY --from=build /app/jellyfin-server/ /jellyfin/
 
 # Copy the published plugin and config files
